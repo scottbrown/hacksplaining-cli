@@ -26,9 +26,9 @@ jobs:
       contents: write
     steps:
       - name: Checkout Source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
       - name: Set up Go
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: 'go.mod'
       - name: Install Task
@@ -48,7 +48,7 @@ jobs:
           go install github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod@latest
           task sbom
       - name: Create Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.0.6
         with:
           draft: true
           files: |
@@ -65,9 +65,9 @@ jobs:
       contents: write
     steps:
       - name: Checkout Source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
       - name: Set up Go
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: 'go.mod'
       - name: Install Task
@@ -180,7 +180,7 @@ jobs:
         if: always()
         run: security delete-keychain $RUNNER_TEMP/signing.keychain-db
       - name: Upload macOS artifacts to Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.0.6
         with:
           draft: true
           files: |
